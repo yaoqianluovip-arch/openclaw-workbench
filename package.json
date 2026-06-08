@@ -1,0 +1,54 @@
+{
+  "name": "openclaw-workbench",
+  "version": "0.1.0",
+  "description": "Windows-first local desktop workbench for running OpenClaw-compatible skills.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "desktop:dev": "electron desktop/main.cjs",
+    "desktop:doctor": "node desktop/doctor.cjs",
+    "desktop:pack:win": "electron-builder --win --dir",
+    "desktop:dist:win": "electron-builder --win nsis",
+    "test": "node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ai.openclaw.workbench",
+    "productName": "OpenClaw Workbench",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "docs/prototypes/**/*",
+      "docs/assets/openclaw-workbench-icon.svg",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "desktop/main.cjs"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName} Setup ${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OpenClaw Workbench",
+      "perMachine": false
+    }
+  }
+}
